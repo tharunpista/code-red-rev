@@ -1,5 +1,9 @@
 """Front-view videos of expert.py: a snapshot of it with video always on and no dataset. PREVIEW=<dir> saves stills there instead."""
 import argparse
+import itertools
+import queue
+import sys
+import threading
 import json
 import os
 import subprocess
@@ -17,9 +21,11 @@ p.add_argument("--video", action="store_true")
 p.add_argument("--disturb", action="store_true")
 p.add_argument("--policy", help="bc.py checkpoint that replaces the scripted expert")
 p.add_argument("--live", action="store_true")
+p.add_argument("--play", action="store_true", help="one robot; type a colour to move that cube while it works")
 p.add_argument("--tag", default=time.strftime("%m%d_%H%M%S"), help="suffix of the result JSON")
 args = p.parse_args()
-args.video = True
+args.live = args.live or args.play
+args.video = not args.play
 PREVIEW = os.environ.get("PREVIEW")
 TITLE = f"CODE RED G1 cube {args.task}ing"
 app = AppLauncher({"enable_cameras": bool(args.record or args.video),
@@ -41,7 +47,7 @@ OFF = (0.042, 0.145, -0.02)  # cube minus wrist at a good grasp, before rotation
 YAW, PITCH = 0.0, 0.0  # degrees: fingers turned inward / tipped down, so they stay clear of the bin walls
 MAX_STEPS = 3200
 seeds = list(range(args.seeds[0], args.seeds[1] + 1))
-n = min(len(seeds), 16) if args.live else len(seeds)
+n = 1 if args.play else min(len(seeds), 16) if args.live else len(seeds)
 half, wall = B["inner"], B["wall"]
 outer = 2 * (half + wall)
 # (name suffix, offset from bin centre, size)
@@ -87,6 +93,8 @@ if args.live:
 
     side_m = 2.5 * int(np.ceil(np.sqrt(n)))
     viewer = KitVisualizerCfg(eye=(0.0, 0.75 * side_m, 0.65 * side_m), lookat=(0.0, 0.0, 0.8))
+    if args.play:
+        viewer = KitVisualizerCfg(eye=(0.0, 1.5, 1.85), lookat=(0.0, 0.25, 1.05))
 env = make_env(cfg, viewer)
 if args.live:
     import carb
@@ -200,6 +208,8 @@ class Planner:
         heading = quat_from_euler_xyz(T(0.0), T(0.0), yaw)
         rot = quat_from_euler_xyz(T(-PITCH / 57.29578), T(0.0), yaw)
         offset = quat_apply(rot, T((side * OFF[0], OFF[1], OFF[2])))
+        if args.play:
+            print(f"PLAY: going for {ORDER[COLOUR[k]]} with the {'right' if right else 'left'} hand ({sum(ok)}/{total} in bins)", flush=True)
         self.attempts[e] += 1
         self.tries[e][k] += 1
         return {"k": k, "hand": int(right), "side": side, "here": here, "offset": offset, "grasp": here - offset,
@@ -264,7 +274,7 @@ class Planner:
         if job is None:
             return
         name, cube_now = PHASES[self.phase[e]][0], pos[e, job["k"]]
-        if name in ("over", "side") and (cube_now - job["here"])[:2].norm() > 0.025:  # the target was moved
+        if name in ("over", "side", "reach") and (cube_now - job["here"])[:2].norm() > (0.05 if name == "reach" else 0.025):  # the target was moved
             job["low"] = wr[e, job["hand"]].clone()
             self.start(e, "up", job["low"] + T((0, 0, 0.1)))
         elif name in ("carry", "servo1") and (cube_now - wr[e, job["hand"]]).norm() > 0.25:  # dropped on the way
@@ -322,6 +332,29 @@ def disturb(e, rng, pos, present, planner, wr, step):
     return events
 
 
+typed = queue.Queue()
+if args.play:
+    threading.Thread(target=lambda: [typed.put(line.strip().lower()) for line in sys.stdin], daemon=True).start()
+    print("PLAY: type red, blue or yellow + Enter to move that cube (also works after it is in its bin)", flush=True)
+
+
+def user_move(colour, pos, planner, wr, rng):
+    """Move one cube to a free spot away from both hands; the planner notices from the new position."""
+    if colour not in ORDER:
+        print("PLAY: type red, blue or yellow", flush=True)
+        return
+    k = ORDER.index(colour)
+    for _ in range(300):
+        q = T((rng.uniform(-0.18, 0.18), rng.uniform(0.19, 0.26), TOP + SIZE / 2 + 0.001))
+        if all((q[:2] - wr[0, h, :2]).norm() > 0.14 for h in (0, 1)) and all(
+                (q[:2] - pos[0, j, :2]).norm() > 0.09 for j in range(3) if j != k):
+            place(NAMES[k], q[None], [0])
+            planner.attempts[0], planner.tries[0] = 0, [0] * M
+            print(f"PLAY: moved {colour} to x={float(q[0]):.2f} y={float(q[1]):.2f}", flush=True)
+            return
+    print("PLAY: the hands are in the way, try again in a moment", flush=True)
+
+
 def episode(batch):
     """Run one batch of n seeds from reset to the end; returns one result dict per env."""
     env.reset()
@@ -356,7 +389,7 @@ def episode(batch):
     done_at = [None] * n
     fix = torch.zeros(n, 2, 3)
     log = {"state": [], "action": [], "frames": []}
-    rec = Recorder() if not PREVIEW else None
+    rec = Recorder() if not (PREVIEW or args.live) else None  # live must not overwrite saved videos
     pos = cube_positions()
     if args.policy:
         import bc
@@ -367,11 +400,14 @@ def episode(batch):
             planner.phase[e] = ID["home"]
             planner.start(e, "home")
 
-    for step in range(horizon if args.policy else MAX_STEPS):
+    for step in itertools.count() if args.play else range(horizon if args.policy else MAX_STEPS):
         tick = time.time()
         if args.live and not app.is_running():
             raise SystemExit
         pos, wr = cube_positions(), wrists()
+        while args.play and not typed.empty():
+            user_move(typed.get(), pos, planner, wr, rngs[0])
+            pos = cube_positions()
         for e in range(n):
             if step == when[e]:
                 events[e] = disturb(e, rngs[e], pos, present, planner, wr, step)
@@ -417,7 +453,7 @@ def episode(batch):
                       f" | cubes correct {sum(map(sum, ok))}/{int(present.sum())}"
                       f" | success {sum(all(o[k] for k in range(M) if present[e, k]) for e, o in enumerate(ok))}", flush=True)
             time.sleep(max(0.0, 0.05 - (time.time() - tick)))  # no faster than real time
-        if not args.policy and all(d is not None and step >= d + 30 for d in done_at):
+        if not (args.policy or args.play) and all(d is not None and step >= d + 30 for d in done_at):
             break
 
     pos = cube_positions()
@@ -468,6 +504,10 @@ if args.live:
             first += n
     except SystemExit:
         pass
+    except Exception as err:  # closing the window tears physics down mid-step, while is_running() is still true
+        if app.is_running() and "from backend" not in str(err):
+            raise
+        print("PLAY: simulation closed", flush=True)
 else:
     results = episode(seeds)
     report(results)

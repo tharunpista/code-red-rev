@@ -6,6 +6,12 @@ the bins of their colour, and **stack** the red, blue and yellow cubes.
 **The robot is driven by a hand-written script that reads cube and bin positions from the simulator.
 GR00T N1.6 is installed but has not been trained, and it does not control the robot.**
 
+## Live demo (one command)
+
+Linux: `./codered.sh`   Windows: `codered.bat` (not tested on Windows; see "Windows" below)
+
+The first run sets everything up. It then opens one G1 in Isaac Sim. Type `red`, `blue` or `yellow` and press Enter to move that cube; the robot goes and picks it up again. The robot is driven by a scripted controller that reads cube positions from the simulator, not by GR00T or a trained model. Close the Isaac window to stop.
+
 ## What is here
 
 | path | what it is |

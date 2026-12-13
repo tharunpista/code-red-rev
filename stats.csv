@@ -1,0 +1,49 @@
+run,task,script,source_file,seed,success,cubes_correct,red,blue,yellow,hand_red,hand_blue,hand_yellow,attempts,first_try,steps,duration_s,outcome_red,outcome_blue,outcome_yellow
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9000,False,1,False,False,True,L,R,R,not measured,not measured,not measured,not measured,not lifted,not lifted,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9001,False,0,False,False,False,L,R,L,not measured,not measured,not measured,not measured,not lifted,not lifted,not lifted
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9002,False,1,False,False,True,L,R,R,not measured,not measured,not measured,not measured,not lifted,not lifted,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9003,False,2,True,True,False,L,R,R,not measured,not measured,not measured,not measured,ok,ok,not lifted
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9004,False,0,False,False,False,L,R,L,not measured,not measured,not measured,not measured,not lifted,not lifted,not lifted
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9005,True,3,True,True,True,L,R,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9006,True,3,True,True,True,R,L,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9007,False,1,True,False,False,L,R,R,not measured,not measured,not measured,not measured,ok,not lifted,not lifted
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9008,False,1,True,False,False,R,L,L,not measured,not measured,not measured,not measured,ok,not lifted,not lifted
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9009,True,3,True,True,True,L,L,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9010,True,3,True,True,True,R,L,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9011,False,2,True,True,False,L,R,R,not measured,not measured,not measured,not measured,ok,ok,not lifted
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9012,False,2,False,True,True,R,L,R,not measured,not measured,not measured,not measured,not lifted,ok,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9013,False,1,False,False,True,R,R,L,not measured,not measured,not measured,not measured,not lifted,not lifted,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9014,False,2,False,True,True,L,L,R,not measured,not measured,not measured,not measured,not lifted,ok,ok
+early_sort,sort,"early script (expert.orig.py, inferred)",sim/expert_sort_9000.json,9015,False,1,False,True,False,L,R,L,not measured,not measured,not measured,not measured,lost or short while carrying,ok,not lifted
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9000,False,1,False,False,True,not measured,not measured,not measured,6,False,1769,88.45,"displaced, not in any bin",still at start (moved < 1 cm),ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9001,False,2,True,True,False,not measured,not measured,not measured,6,False,1830,91.5,ok,ok,"displaced, not in any bin"
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9002,True,3,True,True,True,not measured,not measured,not measured,5,False,1690,84.5,ok,ok,ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9003,True,3,True,True,True,not measured,not measured,not measured,5,False,1690,84.5,ok,ok,ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9004,False,1,True,False,False,not measured,not measured,not measured,6,False,1710,85.5,ok,still at start (moved < 1 cm),still at start (moved < 1 cm)
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9005,True,3,True,True,True,not measured,not measured,not measured,3,True,1170,58.5,ok,ok,ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9006,False,2,True,True,False,not measured,not measured,not measured,6,False,1894,94.7,ok,ok,"displaced, not in any bin"
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9007,False,1,False,True,False,not measured,not measured,not measured,6,False,1777,88.85,"displaced, not in any bin",ok,still at start (moved < 1 cm)
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9008,False,2,True,False,True,not measured,not measured,not measured,6,False,1830,91.5,ok,"displaced, not in any bin",ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9009,True,3,True,True,True,not measured,not measured,not measured,3,True,1170,58.5,ok,ok,ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9010,True,3,True,True,True,not measured,not measured,not measured,3,True,1170,58.5,ok,ok,ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9011,True,3,True,True,True,not measured,not measured,not measured,5,False,1690,84.5,ok,ok,ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9012,False,1,False,False,True,not measured,not measured,not measured,6,False,1830,91.5,inside own bin footprint but failed height check,still at start (moved < 1 cm),ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9013,False,1,False,False,True,not measured,not measured,not measured,6,False,1710,85.5,"displaced, not in any bin",still at start (moved < 1 cm),ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9014,False,2,True,False,True,not measured,not measured,not measured,6,False,1830,91.5,ok,"displaced, not in any bin",ok
+video_sort,sort,sim/record_front.py,sim/front_sort_9000_1213_215933.json,9015,False,1,False,True,False,not measured,not measured,not measured,6,False,1776,88.8,"displaced, not in any bin",ok,still at start (moved < 1 cm)
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9000,True,3,True,True,True,L,R,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9001,True,3,True,True,True,L,R,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9002,True,3,True,True,True,L,R,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9003,True,3,True,True,True,L,R,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9004,False,0,False,False,False,L,R,R,not measured,not measured,not measured,not measured,bad release or knocked out later,bad release or knocked out later,not lifted
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9005,False,0,False,False,False,L,R,R,not measured,not measured,not measured,not measured,bad release or knocked out later,bad release or knocked out later,bad release or knocked out later
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9006,True,3,True,True,True,R,L,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9007,False,0,False,False,False,L,R,R,not measured,not measured,not measured,not measured,bad release or knocked out later,bad release or knocked out later,bad release or knocked out later
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9008,True,3,True,True,True,R,L,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9009,True,3,True,True,True,L,L,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9010,True,3,True,True,True,R,L,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9011,True,3,True,True,True,L,R,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9012,True,3,True,True,True,R,L,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9013,True,3,True,True,True,R,R,L,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9014,True,3,True,True,True,L,L,R,not measured,not measured,not measured,not measured,ok,ok,ok
+early_stack,stack,"early script (expert.orig.py, inferred); no bins",sim/expert_stack_9000.json,9015,True,3,True,True,True,L,R,L,not measured,not measured,not measured,not measured,ok,ok,ok
